@@ -1,4 +1,49 @@
-<!-- <app-registration-form></app-registration-form> -->
+<!-- <form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <input placeholder="Search products..." formControlName="searchCriteria"/>
+
+  <ng-container *ngIf="!!form.contains('transferType')">
+    <input placeholder="Search products..." formControlName="transferType"/>
+  </ng-container>
+
+
+  <div class="address-section" formGroupName="address">
+    <input formControlName="zipCode" placeholder="zipCode"/>
+    <input formControlName="country" placeholder="country" />
+  </div>
+
+  <div formArrayName="hobbies">
+    <div *ngFor="let hobbyControl of form.controls.hobbies.controls; let i = index">
+      <input [formControlName]="i" placeholder="Hobby {{ i + 1 }}" />
+    </div>
+  </div>
+
+  {{ form.get('searchCriteria')?.value }}
+    {{ form.get('newProperty')?.value }}
+
+
+  <app-my-input formControlName="newProperty"></app-my-input>
+
+
+
+  <button (click)="myFn()">
+    Search
+  </button>
+
+  <button type="reset">
+    Reset
+  </button>
+  
+  <button type="button" (click)="disableUsername()">
+    DisableName
+  </button>
+
+  <br />
+
+  <button (click)="onAddHobby()" type="button">Add hoby</button>
+</form> -->
+
+
+<app-registration-form></app-registration-form>
 
 <!-- <hr style="margin: 40px 0;">
 

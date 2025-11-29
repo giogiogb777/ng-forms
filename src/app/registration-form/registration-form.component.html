@@ -1,3 +1,16 @@
+<form #f="ngForm" (ngSubmit)="submit(f)">
+  <input [(ngModel)]="formModel.search" placeholder="search" name="search" required email validateGmail />
+
+  <button>Submit</button>
+</form>
+<!-- 
+formGroup {
+  'controlName': new formControl
+} -->
+
+
+
+
 <div class="form-container">
   <h2 class="form-title">User Registration</h2>
   

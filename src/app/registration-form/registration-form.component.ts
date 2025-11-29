@@ -9,6 +9,10 @@ import { NgForm } from '@angular/forms';
 export class RegistrationFormComponent {
   @ViewChild('registrationForm') registrationForm!: NgForm;
 
+  formModel = {
+    search: ''
+  }
+
   // Form model object - simplified
   userModel = {
     fullName: '',
@@ -27,5 +31,9 @@ export class RegistrationFormComponent {
   resetForm(registrationForm: any) {
     registrationForm.reset();
     this.submitted = false;
+  }
+
+  submit(f: NgForm) {
+    console.log(f, '__HERE__')
   }
 }

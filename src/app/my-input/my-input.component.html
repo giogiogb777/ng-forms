@@ -4,7 +4,8 @@
     <span class="icon" *ngIf="icon">{{ icon }}</span>
     <input 
       [type]="type"
-      [(ngModel)]="value"
+      [ngModel]="value"
+      (ngModelChange)="onChange($event)"
       [placeholder]="placeholder"
       (focus)="isFocused = true"
       (blur)="isFocused = false"
@@ -13,3 +14,7 @@
   </div>
   <div class="input-line"></div>
 </div>
+
+***
+{{ isDisabled }}
+***
