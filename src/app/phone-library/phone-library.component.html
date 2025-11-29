@@ -1,0 +1,32 @@
+<div class="phone-library-container">
+  <h2 class="title">Phone Library</h2>
+
+  <!-- Add Phone Button -->
+  <button class="btn btn-add" (click)="addPhone()">
+    + Add Phone
+  </button>
+
+  <!-- Phone Inputs -->
+  <div class="phone-inputs" *ngIf="phoneInputs.length > 0">
+    <div class="phone-input-row" *ngFor="let phone of phoneInputs; let i = index; trackBy: trackByIndex">
+      <input 
+        type="tel"
+        placeholder="Enter phone number"
+        class="phone-input">
+      <button class="btn btn-remove" (click)="removePhone(i)">✕</button>
+    </div>
+
+    <!-- Save Button -->
+    <button class="btn btn-save" (click)="savePhones()" [disabled]="phoneInputs.length === 0">
+      Save Phones
+    </button>
+  </div>
+
+  <!-- Saved Phones Display -->
+  <div class="saved-phones" *ngIf="savedPhones.length > 0">
+    <h3>Saved Phone Numbers:</h3>
+    <ul>
+      <li *ngFor="let phone of savedPhones">{{ phone }}</li>
+    </ul>
+  </div>
+</div>

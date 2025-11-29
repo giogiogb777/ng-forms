@@ -1,0 +1,15 @@
+<div class="input-wrapper" [class.focused]="isFocused" [class.has-value]="value">
+  <label class="input-label">{{ label }}</label>
+  <div class="input-container">
+    <span class="icon" *ngIf="icon">{{ icon }}</span>
+    <input 
+      [type]="type"
+      [(ngModel)]="value"
+      [placeholder]="placeholder"
+      (focus)="isFocused = true"
+      (blur)="isFocused = false"
+      class="input-field"
+      [class.with-icon]="icon">
+  </div>
+  <div class="input-line"></div>
+</div>

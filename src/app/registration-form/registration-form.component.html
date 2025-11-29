@@ -1,0 +1,111 @@
+<div class="form-container">
+  <h2 class="form-title">User Registration</h2>
+  
+  <!-- Template-driven form with #registrationForm reference -->
+  <form #registrationForm="ngForm" (ngSubmit)="onSubmit(registrationForm)" class="registration-form">
+    <!-- usernameAvailable -->
+    <!-- Full Name Field -->
+    <div class="form-group">
+      <label for="fullName">Full Name *</label>
+      <input 
+        type="text" 
+        id="fullName" 
+        name="fullName" 
+        [(ngModel)]="userModel.fullName"
+        #fullName="ngModel"
+        appWordValidator="george"
+        required
+        minlength="2"
+        usernameAvailable
+        class="form-control">
+       
+      <div class="error-message" *ngIf="fullName.invalid && fullName.touched">
+        <small *ngIf="fullName.errors?.['required']">Full name is required</small>
+        <small *ngIf="fullName.errors?.['minlength']">Minimum 2 characters required</small>
+      </div>
+      <div *ngIf="fullName.pending">
+        Loading...
+      </div>
+    </div>
+
+    <!-- Password Fields Row -->
+    <div class="form-row">
+      <div class="form-group">
+        <label for="password">Password *</label>
+        <input 
+          type="password" 
+          id="password" 
+          name="password" 
+          [(ngModel)]="userModel.password"
+          #password="ngModel"
+          required
+          minlength="6"
+          class="form-control">
+        <div class="error-message" *ngIf="password.invalid && password.touched">
+          <small *ngIf="password.errors?.['required']">Password is required</small>
+          <small *ngIf="password.errors?.['minlength']">Minimum 6 characters required</small>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password *</label>
+        <input 
+          type="password" 
+          id="confirmPassword" 
+          name="confirmPassword" 
+          [(ngModel)]="userModel.confirmPassword"
+          #confirmPassword="ngModel"
+          required
+          class="form-control">
+        <div class="error-message" *ngIf="confirmPassword.invalid && confirmPassword.touched">
+          <small *ngIf="confirmPassword.errors?.['required']">Please confirm password</small>
+        </div>
+        <div class="error-message" *ngIf="confirmPassword.touched && userModel.password !== userModel.confirmPassword">
+          <small>Passwords do not match</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form Buttons -->
+    <div class="form-actions">
+      <button 
+        type="submit" 
+        class="btn btn-primary"
+        [disabled]="registrationForm.invalid || registrationForm.pending">
+        Register
+      </button>
+      <button 
+        type="button" 
+        class="btn btn-secondary"
+        (click)="resetForm(registrationForm)">
+        Reset
+      </button>
+    </div>
+
+    <!-- Form Status Display (for learning purposes) -->
+    <div class="form-status" *ngIf="submitted">
+      <h3>Form Submitted Successfully!</h3>
+      <pre>{{ userModel | json }}</pre>
+    </div>
+
+    <!-- Debug Info -->
+    <div class="debug-info">
+      <h4>Form State:</h4>
+      <p><strong>Form Valid:</strong> {{ registrationForm.valid }}</p>
+      <p><strong>Form Touched:</strong> {{ registrationForm.touched }}</p>
+      <p><strong>Form Dirty:</strong> {{ registrationForm.dirty }}</p>
+      
+      <h4>Controls State:</h4>
+      <p><strong>fullName.valid:</strong> {{ fullName.valid }}</p>
+      <p><strong>fullName.touched:</strong> {{ fullName.touched }}</p>
+      <p><strong>password.valid:</strong> {{ password.valid }}</p>
+      <p><strong>password.touched:</strong> {{ password.touched }}</p>
+      <p><strong>confirmPassword.valid:</strong> {{ confirmPassword.valid }}</p>
+      <p><strong>confirmPassword.touched:</strong> {{ confirmPassword.touched }}</p>
+      
+      <h4>Buttons State:</h4>
+      <p><strong>Register Disabled:</strong> {{ registrationForm.invalid }}</p>
+    </div>
+
+  </form>
+</div>

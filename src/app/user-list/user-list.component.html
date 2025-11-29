@@ -1,0 +1,33 @@
+<div class="user-list-container">
+  <h2>Users</h2>
+
+  <!-- Search -->
+  <input 
+    type="text" 
+    [(ngModel)]="searchTerm" 
+    placeholder="Search users..."
+    class="search-input">
+
+  <!-- User Edit Modal -->
+  <app-user-edit 
+    *ngIf="editingUser"
+    [user]="editingUser"
+    (save)="onSave($event)"
+    (cancel)="onCancel()">
+  </app-user-edit>
+
+  <!-- Users List -->
+  <ul class="users">
+    <li *ngFor="let user of filteredUsers">
+      <div class="user-info">
+        <span class="name">{{ user.name }}</span>
+        <span class="email">{{ user.email }}</span>
+      </div>
+      <div class="actions">
+        <button class="btn-edit" (click)="editUser(user)">Edit</button>
+        <button class="btn-delete" (click)="deleteUser(user.id)">Delete</button>
+      </div>
+    </li>
+    <li *ngIf="filteredUsers.length === 0" class="no-results">No users found</li>
+  </ul>
+</div>
